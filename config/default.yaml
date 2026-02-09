@@ -1,0 +1,58 @@
+# Object Detection Label Quality - Default Configuration
+# ======================================================
+
+# Scoring parameters
+scoring:
+  # Weight between IoU and Euclidean distance for similarity computation.
+  # Higher alpha weighs IoU more heavily over distance. Range: [0, 1]
+  alpha: 0.9
+
+  # Minimum predicted probability for a box to be considered when computing
+  # badly-located scores. Range: [0, 1]
+  low_probability_threshold: 0.5
+
+  # Minimum predicted probability for a box to be considered high-confidence
+  # when computing overlooked and swapped scores. Range: [0, 1]
+  high_probability_threshold: 0.95
+
+  # Temperature for softmin pooling of per-box scores into per-image scores.
+  # Lower = closer to min pooling, higher = closer to mean pooling.
+  temperature: 0.1
+
+  # IoU threshold for detecting overlapping/conflicting annotations.
+  label_overlap_threshold: 0.95
+
+# Aggregation weights for combining sub-scores into a single image quality score.
+# Must be non-negative and sum to 1.0.
+aggregation_weights:
+  overlooked: 0.3333
+  swap: 0.3333
+  badloc: 0.3334
+
+# Filtering parameters
+filtering:
+  # Scale factor applied to per-class AP threshold for overlooked detection.
+  overlooked_threshold_factor: 0.8
+
+  # Scale factor applied to per-class AP threshold for bad-location detection.
+  badloc_threshold_factor: 0.8
+
+  # Scale factor applied to per-class AP threshold for swap detection.
+  swap_threshold_factor: 0.8
+
+  # Scale factor for per-class average precision used in issue thresholds.
+  ap_scale_factor: 0.25
+
+# Visualization parameters
+visualization:
+  # Default figure size (width, height) for overlay mode.
+  overlay_figsize: [8, 5]
+
+  # Default figure size (width, height) for side-by-side mode.
+  sidebyside_figsize: [14, 10]
+
+  # Maximum number of classes to display in the legend.
+  max_classes_in_legend: 10
+
+# Check for overlapping bounding boxes with different class labels.
+overlapping_label_check: true
